@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>💘</title>
+<style>
+body {
+  margin: 0;
+  background: pink;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+#hearts, #question, #message {
+  display: none;
+}
+
+#question, #message {
+  position: absolute;
+  top: 40%;
+  width: 100%;
+}
+
+h1 {
+  font-size: 30px;
+}
+
+button {
+  font-size: 22px;
+  padding: 15px 30px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+#no {
+  background: #ccc;
+  color: #666;
+  position: absolute;
+}
+
+.heart {
+  position: absolute;
+  font-size: 40px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div id="hearts"></div>
+
+<div id="question">
+  <h1>💘 ¿Quieres ser mi San Valentín? 💘</h1>
+  <button id="yes">Sí 💖</button>
+  <button id="no">No 💔</button>
+</div>
+
+<div id="message">
+  <h1>
+    💕 Gracias mi princesa hermosa 💕<br><br>
+    Yo supe que ibas a decir que sí 🥰<br><br>
+    Y pasar otro San Valentín juntos ❤️
+  </h1>
+</div>
+
+<script>
+let heartsClicked = 0;
+const totalHearts = 10;
+const heartsDiv = document.getElementById("hearts");
+const question = document.getElementById("question");
+const message = document.getElementById("message");
+const noBtn = document.getElementById("no");
+
+// Crear corazones
+for (let i = 0; i < totalHearts; i++) {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * (window.innerWidth - 50) + "px";
+  heart.style.top = Math.random() * (window.innerHeight - 50) + "px";
+  heart.onclick = () => {
+    heart.remove();
+    heartsClicked++;
+    if (heartsClicked === totalHearts) {
+      question.style.display = "block";
+    }
+  };
+  heartsDiv.appendChild(heart);
+}
+
+heartsDiv.style.display = "block";
+
+// Botón NO se mueve
+noBtn.onmouseover = () => {
+  noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+  noBtn.style.top = Math.random() * (window.innerHeight - 100) + "px";
+};
+
+// Botón SÍ
+document.getElementById("yes").onclick = () => {
+  question.style.display = "none";
+  message.style.display = "block";
+};
+</script>
+
+</body>
+</html>
